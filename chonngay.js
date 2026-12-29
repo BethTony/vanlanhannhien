@@ -43,6 +43,7 @@
   const KHUNG_GIO = { Tý: '23h–1h', Sửu: '1h–3h', Dần: '3h–5h', Mão: '5h–7h', Thìn: '7h–9h', Tị: '9h–11h', Ngọ: '11h–13h', Mùi: '13h–15h', Thân: '15h–17h', Dậu: '17h–19h', Tuất: '19h–21h', Hợi: '21h–23h' };
   const tenGio = (chi) => `Giờ ${chi === 'Tị' ? 'Tỵ' : chi} (${KHUNG_GIO[chi] || ''})`;
   const XUNG_CHI = { Tý: 'Ngọ', Ngọ: 'Tý', Sửu: 'Mùi', Mùi: 'Sửu', Dần: 'Thân', Thân: 'Dần', Mão: 'Dậu', Dậu: 'Mão', Thìn: 'Tuất', Tuất: 'Thìn', Tị: 'Hợi', Hợi: 'Tị' };
+  const BAN_NGAY = ['Mão', 'Thìn', 'Tị', 'Ngọ', 'Mùi', 'Thân', 'Dậu']; // v3.5.5: 5h–19h
   const chuanChi = (c) => (c === 'Tỵ' ? 'Tị' : c);
   /** 12 canh giờ của một ngày, kèm sao, hoàng/hắc đạo, xung tuổi, việc nên/kiêng theo giờ */
   function gioTrongNgay(nam, thang, d, tuoiChi) {
@@ -57,6 +58,7 @@
       g.hoangDao = g.loai === 'Hoàng đạo';
       g.xungTuoi = !!tuoi && XUNG_CHI[g.chi] === tuoi;
       g.tot = g.hoangDao && !g.xungTuoi;
+      g.banNgay = BAN_NGAY.includes(g.chi);
       const ly = [];
       ly.push(`${g.ten} gặp sao ${g.than}, thuộc ${g.loai.toLowerCase()}, lịch xếp là ${g.lanh.toLowerCase()}`);
       if (tuoi) ly.push(g.xungTuoi ? `giờ này xung với tuổi ${tuoiChi} của bạn (giờ ${g.chi} xung tuổi ${tuoi})` : `không xung với tuổi ${tuoiChi} của bạn`);
@@ -79,7 +81,7 @@
     const xep = [...kq].sort((a, b) => b.diem - a.diem);
     const gioTot = [];
     for (const n of kq) for (const g of n.gio) if (g.tot) gioTot.push({ ngay: n.ngay, canChiNgay: n.canChi, diemNgay: n.diem, ...g, diem: n.diem + 5 });
-    gioTot.sort((a, b) => b.diem - a.diem);
+    gioTot.sort((a, b) => b.diem - a.diem || b.banNgay - a.banNgay); // cùng điểm thì giờ ban ngày đứng trước
     return { ds: kq, xep, gioTot };
   }
   return { ngay, timNgay, gioTrongNgay, xepHang, tenGio, KHUNG_GIO };

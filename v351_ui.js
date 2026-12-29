@@ -35,6 +35,7 @@
       <div class="tm-khan" id="vk-chu"${moBai ? '' : ' data-gon="1"'}>${moBai ? khan(b.van_ban) : khan(doanDau(b.van_ban)) + ' …'}</div>
       <p class="vk-tai"><button type="button" data-vk-mo="1" aria-expanded="${moBai}" aria-controls="vk-chu">${moBai ? 'Thu gọn' : 'Xem toàn văn'}</button>${b.chep ? '' : `<a href="emi-vankhan/docx/vk_${o.key}_${ban + 1}.docx" download>Tải Word</a>`}</p>
       ${b.chep ? `<p class="dan-cuoi">${esc(g.L_('tc41.vk.nguon'))}</p>` : `<details class="ng"><summary>Nguồn</summary><p class="ref vk-nguon">${nguonNho(g.VAN_KHAN_NGUON || '')}</p></details>`}
+      ${g.EMI_V355 ? g.EMI_V355.cuoi('van-khan', 'tm-van-khan') : ''}
     </div>`;
   }
 

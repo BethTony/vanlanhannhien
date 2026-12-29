@@ -214,7 +214,7 @@ function composeReport(person, F) {
     const naHanh = napAmToHanh(t.napAm);
     const tcStr = (t.tangCan || []).map(x => x.can + ' (' + x.hanh + ' – ' + x.thapThan + ')').join(', ');
     const ttDesc = F.bonTru.thapThanChiTiet[t.thapThanCan] || '';
-    ch1.push('**Trụ ' + t.ten + ' – ' + t.canChi + ' (Nạp âm: ' + t.napAm + ' · Thiên can: ' + t.thapThanCan + ')**');
+    ch1.push('**Trụ ' + t.ten + ' – ' + t.canChi + ' (Nạp âm: ' + (window.EMI_V355 ? window.EMI_V355.tenMenh(t.napAm) : t.napAm) + ' · Thiên can: ' + t.thapThanCan + ')**');
     ch1.push('- *Vai trò trụ:* ' + (F.bonTru.yNghiaTru[t.ten] || ''));
     ch1.push('- *Ý nghĩa Thập thần & Nạp âm:* ' + ttDesc + ' ' + (F.bonTru.napAmHanh[naHanh] || ''));
     ch1.push('- *Tàng can ẩn bên trong địa chi ' + t.chi + ':* ' + (tcStr || 'Bản khí thuần') + ' – đây là lớp năng lực tiềm ẩn thể hiện rõ nhất khi gặp đúng thời vận hoặc môi trường kích hoạt.');

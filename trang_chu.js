@@ -3,6 +3,8 @@
 (function (root, factory) {
   const T = factory(root); if (typeof module === 'object' && module.exports) module.exports = T; root.TrangChu = T;
 })(typeof self !== 'undefined' ? self : globalThis, function (g) {
+  const V5 = g.EMI_V355 || { tenMenh: (x) => x, cuoi: () => '' }; // v3.5.5
+  const tenM = (nap) => (nap === 'Thiên Hà Thủy' ? nap : V5.tenMenh(nap)); // tên này đã có chú thích riêng ngay trong thẻ
   const NAM = 2027, CHI_NAM = 7; // Mùi
   const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'], CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
   const KHONG_DAU = ['ty', 'suu', 'dan', 'mao', 'thin', 'ti', 'ngo', 'mui', 'than', 'dau', 'tuat', 'hoi'];
@@ -150,8 +152,8 @@
     // Phiên 44: ba năm đã qua rồi tới hai năm sắp đến; lời tc44 do Boss Tổng viết
     const nhinToi = (ten, dk, nam) => `<h4>Nhìn tới năm ${ten}</h4><p class="tc-cu">${dk}</p>${doanVan('tc44.nam.nhin-toi.' + nam)}`;
     const nhin = doanVan('tc44.nam.nhin-lai-toi.mo-dau') + a
-      + nhinToi('Mậu Thân 2028', 'Mậu Thân: can Mậu thuộc Thổ, chi Thân thuộc Kim, Thổ sinh Kim. Nạp âm Đại Dịch Thổ. Niên tinh: sao số 8 (Bát Bạch, hành Thổ) nhập trung cung.', 2028)
-      + nhinToi('Kỷ Dậu 2029', 'Kỷ Dậu: can Kỷ thuộc Thổ, chi Dậu thuộc Kim, Thổ sinh Kim. Nạp âm Đại Dịch Thổ. Niên tinh: sao số 7 (Thất Xích, hành Kim) nhập trung cung.', 2029)
+      + nhinToi('Mậu Thân 2028', 'Mậu Thân: can Mậu thuộc Thổ, chi Thân thuộc Kim, Thổ sinh Kim. Nạp âm Đại Dịch Thổ, nghĩa là khu đất rộng lớn. Niên tinh: sao số 8 (Bát Bạch, hành Thổ) nhập trung cung.', 2028)
+      + nhinToi('Kỷ Dậu 2029', 'Kỷ Dậu: can Kỷ thuộc Thổ, chi Dậu thuộc Kim, Thổ sinh Kim. Nạp âm Đại Dịch Thổ, nghĩa là khu đất rộng lớn. Niên tinh: sao số 7 (Thất Xích, hành Kim) nhập trung cung.', 2029)
       + doanVan('tc44.nam.nhin-lai-toi.ket')
       + nguonSach('Hà Đồ Trong Văn Minh Đại Việt, tr. 221; Kinh Dịch Lục Hào Hóa Giải Bí Pháp, tr. 13; Trạch Vận Tân Án, tr. 35, 49; lịch pháp (thư viện lunar-javascript); vị trí thiên văn tính bằng astronomy-engine, giờ Việt Nam');
     const muc = (ten, dk, id, ng) => `<h4>${ten}</h4><p class="tc-cu">${dk}</p>${nam44(id)}${ng}`;
@@ -173,7 +175,7 @@
 
   const dsThang = (ds) => ds.map(([t, l]) => `tháng ${t} (${l.join(', ')})`).join('; ');
   function veThe(y, gt, ngay, thang) { const x = tuoi(y, gt), t = tet(y), so = namCaNhan(ngay, thang), kl = x.kimLau, truoc = namSinh(y - 1);
-    const dong = [['Năm sinh', `${x.cc}, mệnh ${x.nap}. Gặp năm Thiên Hà Thủy: ${x.hanhNam}.`], ['Tuổi năm 2027', `${x.tuoi} tuổi dương, ${x.mu} tuổi mụ`], ['Sao chiếu', `${x.tenSao}`], ['Hạn', `${x.tenHan}`], ['Với Thái Tuế', x.thaiTue.ten.replace(/^./, (z) => z.toUpperCase())], ['Tam Tai', x.tamTai ? 'Có, đây là năm cuối trong ba năm Tỵ, Ngọ, Mùi' : 'Không'],
+    const dong = [['Năm sinh', `${x.cc}, mệnh ${tenM(x.nap)}. Gặp năm Thiên Hà Thủy: ${x.hanhNam}.`], ['Tuổi năm 2027', `${x.tuoi} tuổi dương, ${x.mu} tuổi mụ`], ['Sao chiếu', `${x.tenSao}`], ['Hạn', `${x.tenHan}`], ['Với Thái Tuế', x.thaiTue.ten.replace(/^./, (z) => z.toUpperCase())], ['Tam Tai', x.tamTai ? 'Có, đây là năm cuối trong ba năm Tỵ, Ngọ, Mùi' : 'Không'],
       ['Kim Lâu', kl.cuoi === kl.theoCung ? (kl.cuoi ? 'Phạm theo cả hai cách tính' : kl.nam50 ? 'Không phạm bốn cung kỵ, nhưng sách khuyên tuổi 50 cân nhắc kỹ khi làm nhà' : 'Không phạm') : `Hai cách tính khác nhau: theo số cuối của tuổi thì ${kl.cuoi ? 'phạm' : 'không phạm'}; đếm cung thì vào ${kl.cung}, ${kl.theoCung ? 'phạm' : 'không phạm'}`], ['Hoang Ốc', `${x.hoangOc.pham ? 'Phạm' : 'Không phạm'} (cung ${x.hoangOc.cung})`], ...(so ? [['Năm cá nhân', `Số ${so} (thần số học, chỉ tham khảo)`]] : [])];
     return `${t ? `<p class="ref">Người sinh trước Tết năm ${y} (trước ngày ${t[0]}/${t[1]}/${y}) thuộc tuổi ${truoc.cc}${y > 1967 ? `, hãy xem thẻ ${y - 1}` : ''}.${y === 1968 || y === 1969 ? ` Lịch miền Nam khi đó tính theo múi giờ khác nên ăn Tết muộn hơn một ngày, ${t[0] + 1}/${t[1]}.` : ''}</p>` : ''}
       <h4>Căn cứ</h4><dl class="tc-dl">${dong.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${x.kimLau.cuoi || x.kimLau.theoCung || x.hoangOc.pham ? `<p class="ref">Kim Lâu và Hoang Ốc chỉ xét khi làm nhà.${x.khongKy ? ` Sách ghi tuổi ${x.cc} thuộc nhóm tám tuổi không kỵ xây dựng.` : ''}</p>` : ''}
@@ -184,7 +186,7 @@
       ${nguonSach('sao và hạn: Phong Thủy Cải Vận, tr. 47–54; Kim Oanh Ký, tr. 32–34; Tử Vi Tướng Pháp Trọn Đời (Bửu Sơn), tr. 64–66', 'Thái Tuế: Bát Trạch, tr. 57', 'Tam Tai: ' + SACH.tamTai, 'Kim Lâu, Hoang Ốc, tháng: Xem Ngày Tốt Xấu, tr. 283–288; Thông Thư, tr. 37')}${so ? nguonMang(['ncn1', 'ncn2']) : ''}<p class="dan-cuoi">Đã lược các câu kiêng kỵ nặng nề về tuổi thọ, sức khỏe và sinh nở trong sách cổ.</p>`; }
   const locTuoi = (o) => { const r = []; for (let y = 2009; y >= 1967; y--) { const s = namSinh(y); if (o.nam && +o.nam !== y) continue; if (o.giap !== '' && o.giap !== undefined && +o.giap !== s.chi) continue; if (o.nhom && doan(NAM - y) !== o.nhom) continue; for (const gt of o.gt ? [o.gt] : ['nam', 'nu']) r.push([y, gt]); } return r; };
 
-  function veXong(y) { const r = xongDat(y); return `<p>Gia chủ ${r.chu.cc} (${y}), mệnh ${r.chu.nap}.</p>${r.hop.map((x, i) => `<div class="tc-hang"><b>${i + 1}. ${x.cc} – sinh ${x.nam}</b><p>${esc(x.ly.join('; '))}.</p></div>`).join('')}${loi('xong-dat.mo-dau', ...[...new Set(r.hop.map((x) => x.can2).filter(Boolean))].map((k) => 'xong-dat.' + k))}
+  function veXong(y) { const r = xongDat(y); return `<p>Gia chủ ${r.chu.cc} (${y}), mệnh ${tenM(r.chu.nap)}.</p>${r.hop.map((x, i) => `<div class="tc-hang"><b>${i + 1}. ${x.cc} – sinh ${x.nam}</b><p>${esc(x.ly.join('; '))}.</p></div>`).join('')}${loi('xong-dat.mo-dau', ...[...new Set(r.hop.map((x) => x.can2).filter(Boolean))].map((k) => 'xong-dat.' + k))}
     <h4>Tuổi nên tránh</h4><ul>${r.tranh.map(([c, l]) => `<li>Tuổi ${c}: ${l.join(', ')}</li>`).join('')}</ul>${r.baNguoi ? `<p class="ref">Nếu mời ba người cùng lúc, gia chủ tuổi ${CHI[r.chu.chi]} tránh bộ ba Tỵ, Ngọ, Mùi vì sách xếp vào ${r.baNguoi}.</p>` : ''}${L('xong-dat.tranh')}${L('xong-dat.ket')}
     ${nguonSach('Xông đất xuất hành (Trần Mạnh Linh), tr. 1–3', 'Dịch Học Tạp Dụng (Trần Mạnh Linh), tr. 36–38')}<p class="ref">Thứ tự xếp do trang cộng điểm từ các lý do trên; sách chỉ nêu điều kiện, không chấm điểm.</p>`; }
 
@@ -196,7 +198,7 @@
     return (ds.map((x, i) => `<div class="tc-hang"><b>${i + 1}. Ngày ${x.ngay} (${x.am.split('/')[0]} tháng Giêng), ${esc(x.canChi).replace('Tị', 'Tỵ')}</b><p>${esc(x.lyDo.charAt(0).toUpperCase() + x.lyDo.slice(1))}.</p>${tenGio(x) ? `<p>Giờ tốt ban ngày: ${tenGio(x)}.</p>` : ''}${x.ky ? `<p class="tc-kq">Có sách kiêng ngày này vì là ngày ${x.ky}.</p>` : ''}</div>`).join('') || '<p>Lịch không ghi ngày nào hợp việc này trong tháng Giêng.</p>') + loi('ngay.' + viec); }
 
   const TEN_GIAP = ['Chuột', 'Trâu', 'Hổ', 'Mèo', 'Rồng', 'Rắn', 'Ngựa', 'Dê', 'Khỉ', 'Gà', 'Chó', 'Lợn'];
-  const thanGiap = (i) => { const nam = []; for (let y = 1967; y <= 2009; y++) if (mod(y - 4, 12) === i) nam.push(y); return `<p class="tc-cu">Năm sinh ${nam.join(', ')}. ${thaiTue(i).ten.replace(/^./, (z) => z.toUpperCase())}${[11, 3, 7].includes(i) ? '; năm cuối Tam Tai' : ''}.</p>${loi('con-giap.' + KHONG_DAU[i])}`; };
+  const thanGiap = (i) => { const nam = []; for (let y = 1967; y <= 2009; y++) if (mod(y - 4, 12) === i) nam.push(y); return `<p class="tc-cu">Năm sinh ${nam.join(', ')}. ${thaiTue(i).ten.replace(/^./, (z) => z.toUpperCase())}${[11, 3, 7].includes(i) ? '; năm cuối Tam Tai' : ''}.</p>${loi('con-giap.' + KHONG_DAU[i])}${V5.cuoi('giap', 'van-nien-2027/giap-' + KHONG_DAU[i])}`; };
   const veGiap = () => CHI.map((c, i) => mo(`Tuổi ${c} <small>(${TEN_GIAP[i]})</small>`, thanGiap(i), ` id="tc-giap-${KHONG_DAU[i]}"`)).join('');
   const veMau = () => { const K = { Kim: 'kim', Mộc: 'moc', Thủy: 'thuy', Hỏa: 'hoa', Thổ: 'tho' }; return ['Kim', 'Mộc', 'Thủy', 'Hỏa', 'Thổ'].map((h) => { const m = mauSo(h); return `<div class="tc-hang" id="tc-mau-${K[h]}"><b class="h-${h}">Mệnh ${h}</b><dl class="tc-dl"><dt>Màu hợp mệnh</dt><dd>${m.chinh}</dd><dt>Màu nâng đỡ</dt><dd>${m.sinh} (${m.hanhSinh} sinh ${h})</dd><dt>Màu nên dùng ít</dt><dd>${m.tranh} (${m.hanhKhac} khắc ${h})</dd><dt>Với năm 2027</dt><dd>${m.voiNam}</dd></dl>${L('mau.' + K[h])}</div>`; }).join(''); };
 
@@ -291,7 +293,7 @@
   const chonGiap = (dau) => `<option value="">${dau}</option>` + CHI.map((c, i) => `<option value="${i}">${c}</option>`).join('');
   function ve(el, o = {}) { const $ = (id) => document.getElementById(id), nam = []; for (let y = 2009; y >= 1967; y--) nam.push(`<option value="${y}"${y === 1990 ? ' selected' : ''}>${y} – ${namSinh(y).cc}</option>`);
     const chu = []; for (let y = 2009; y >= 1940; y--) chu.push(`<option value="${y}"${y === 1985 ? ' selected' : ''}>${y} – ${namSinh(y).cc}</option>`);
-    const khung = (i, than) => `<div class="the tc-muc" id="tc-${MUC[i][0]}"><h2>${MUC[i][1]}</h2>${than}</div>`;
+    const khung = (i, than) => `<div class="the tc-muc" id="tc-${MUC[i][0]}"><h2>${MUC[i][1]}</h2>${than}${MUC[i][0] === 'giap' ? '' : V5.cuoi(MUC[i][0], 'van-nien-2027/' + MUC[i][0])}</div>`;
     el.innerHTML = `<div class="tc-dau"><p class="tc-nho">Mùng 1 Tết: thứ Bảy, 6/2/2027</p><h2>Năm mới Đinh Mùi 2027</h2><p>${PHU_DE}</p><div class="tc-luoi">${MUC.map(([k, n]) => `<button type="button" class="ghost" data-tc="${k}">${n}</button>`).join('')}</div><button type="button" id="tc-la-so">Nhập ngày sinh để xem lá số riêng</button></div>${gioiThieu('van-nien')}
       ${khung(0, veTongQuan())}
       ${khung(1, `${gioiThieu('tuoi')}<div class="form" id="tc-sao"><label class="nua">Năm sinh<select id="tc-ns"><option value="">Tất cả</option>${nam.join('')}</select></label><label class="nua">Giới tính<select id="tc-gt"><option value="">Nam và nữ</option><option value="nam">Nam</option><option value="nu">Nữ</option></select></label><label class="nua">Con giáp<select id="tc-cg">${chonGiap('Tất cả')}</select></label><label class="nua">Nhóm tuổi<select id="tc-nt"><option value="">Tất cả</option><option value="18-30">18–30</option><option value="31-45">31–45</option><option value="46-60">46–60</option></select></label><label class="nua">Ngày sinh<select id="tc-nd"><option value="">Không chọn</option>${Array.from({ length: 31 }, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label><label class="nua">Tháng sinh<select id="tc-nm"><option value="">Không chọn</option>${Array.from({ length: 12 }, (_, i) => `<option>${i + 1}</option>`).join('')}</select></label></div><p class="ref">Ngày và tháng sinh dương lịch chỉ dùng để tính năm cá nhân theo thần số học. Nhóm tuổi tính theo tuổi dương.</p><p class="ref" id="tc-dem" aria-live="polite"></p><div id="tc-the"></div>`)}
@@ -321,5 +323,5 @@
   const chonO = (id, v) => { const o = document.getElementById(id); if (![...o.options].some((x) => x.value === String(v))) return; o.value = v; o.dispatchEvent(new Event('change')); };
   const dat = (y, gt = '') => { document.getElementById('tc-gt').value = gt; chonO('tc-ns', y); chonO('tc-chu', y); };
   const moMuc = (k) => { const o = /^[a-z-]+$/.test(k || '') && document.getElementById('tc-' + k); if (!o) return; if (o.tagName === 'DETAILS') o.open = true; o.scrollIntoView({ block: 'start' }); };
-  return { dat, moMuc, thanGiap, L, doanVan, gioiThieu, esc, nguonSach, SACH, LUU_Y, PHU_DE, TEN_GIAP, KHONG_DAU, xung, lucHop, tamHop, hai, chiThang, ve, khoa, tuoi, saoCua, hanCua, kimLau, hoangOc, thaiTue, thangTheoTuoi, namCaNhan, tet, namSinh, xongDat, theQuai, hoangCuc, queTT, maiHoa, VONG, ngayDep, mauSo, locTuoi, HUONG, SAO, HAN, CHI, CAN, MUC };
+  return { KY, dat, moMuc, thanGiap, L, doanVan, gioiThieu, esc, nguonSach, SACH, LUU_Y, PHU_DE, TEN_GIAP, KHONG_DAU, xung, lucHop, tamHop, hai, chiThang, ve, khoa, tuoi, saoCua, hanCua, kimLau, hoangOc, thaiTue, thangTheoTuoi, namCaNhan, tet, namSinh, xongDat, theQuai, hoangCuc, queTT, maiHoa, VONG, ngayDep, mauSo, locTuoi, HUONG, SAO, HAN, CHI, CAN, MUC };
 });

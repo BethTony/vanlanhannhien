@@ -136,7 +136,7 @@ if (typeof L_ === 'undefined' && typeof require === 'function') require('./loi.j
       ctMuc.push(muc(L_('nghe.bao-cao~7', nhaCV), ['TY01 – Chiêm tinh', 'Whole Sign houses'], 'C', ''));
       const goc = r.ct.goc.filter((g) => /Sao Thổ|Sao Mộc|Sao Hỏa|Sao Thủy|Mặt Trời/.test(g)).slice(0, 5); if (goc.length) ctMuc.push(muc(L_('nghe.bao-cao~8', goc.join('; ')), ['TY01', 'astronomy-engine'], 'C', ''));
     } else ctMuc.push(muc(L_('nghe.bao-cao~9'), ['LN04 – mục IV.2'], 'D', ''));
-    const qMuc = [muc(L_('nghe.bao-cao.q-muc', r.queBM.queChu.ten, D.Luan.yChinhHao((D.KD && D.KD(r.queBM.queChu.so) || {}).qt || '')), [SRC.KD, 'Thiệu Khang Tiết – Mai Hoa Dịch Số (KD02)'], 'B', L_('nghe.bao-cao.q-muc~2'))];
+    const qMuc = [muc(L_('nghe.bao-cao.q-muc', r.queBM.queChu.ten, D.Luan.yChinhHao((D.KD && D.KD(r.queBM.queChu.so) || {}).qt || '', r.queBM.queChu.so)), [SRC.KD, 'Thiệu Khang Tiết – Mai Hoa Dịch Số (KD02)'], 'B', L_('nghe.bao-cao.q-muc~2'))];
     if (r.queHoi) { const q = r.queHoi; const xh = /TỐT|thuận/i.test(q.ketCuc) && !/khắc Thể|Dụng khắc/i.test(q.theDung) ? L_('nghe.bao-cao.xh') : /Dụng khắc Thể|khắc Thể/i.test(q.theDung) ? L_('nghe.bao-cao.xh~2') : q.queBien.ten !== q.queChu.ten ? L_('nghe.bao-cao.xh~3') : L_('nghe.bao-cao.xh~4'); qMuc.push(muc(L_('nghe.bao-cao~10', q.queChu.ten, q.queBien.ten, q.haoDong, xh), [SRC.KD, 'Mai Hoa Dịch Số – thể dụng (KD02)'], 'B', L_('nghe.bao-cao~11'))); }
     P.push({ ten: L_('nghe.bao-cao.ten~11'), tom: L_('nghe.bao-cao.tom~11'), giai: r.giai, muc: [...sn.muc.slice(4), ...qMuc, ...ctMuc] });
     P.push({ ten: L_('nghe.bao-cao.ten~12'), tom: r.giai.filter((g) => g.nhan === 'nên củng cố' || g.doi).map((g) => `${g.ten} (${g.nam}): ${g.trongTam}`).join(' | ') || L_('nghe.bao-cao.tom~12'), muc: [] });
