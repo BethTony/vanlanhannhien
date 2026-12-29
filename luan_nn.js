@@ -182,7 +182,7 @@ if (typeof L_ === 'undefined' && typeof require === 'function') require('./loi.j
     const [n1, n2] = [hs.xep[0][0], hs.xep[1][0]]; const cd = X.chanDung(hs, D);
     let sao = hs.saoCung('Mệnh'), muon = false; if (!sao.length) { sao = hs.saoCung('Thiên Di'); muon = true; }
     const tre = (id, canCu) => { const t = L_('tre.' + id); return t ? [muc(t, canCu || [], 'AI', '')] : []; }; // khóa trống: không hiện
-    const xung = (s) => (yc.lua === 'mam-non' ? s : s.replace(/(?<!\p{L})([Bb])é(?!\p{L})/gu, (_, b) => (b === 'B' ? 'Con' : 'con'))); // từ tiểu học gọi "con"
+    const xung = (s) => (yc.lua === 'mam-non' ? s : s.replace(/(^|[^\p{L}])([Bb])é(?!\p{L})/gu, (_, t, b) => t + (b === 'B' ? 'Con' : 'con'))); // từ tiểu học gọi "con"
     // 1. thiên hướng
     P.push({ ma: 'thien-huong', ten: 'Thiên hướng tự nhiên theo lá số', tom: cd.tom, muc: [cd.muc[0], ...sao.flatMap((s) => tre('tinh-cach.' + kd(s), [SRC.TTL('Mệnh')]).map((x) => ({ ...x, nhanDinh: xung(muon ? x.nhanDinh.replace('ở cung Mệnh', '(cung Thiên Di chiếu về Mệnh)') : x.nhanDinh) }))), // Mệnh vô chính diệu: ghi đúng nơi có sao
       muc(L_('nghe.bao-cao.muc~19', r.ts.lifePath, Y_SO[r.ts.lifePath], r.ts.birthday, Y_SO[r.ts.birthday]), ['TY03 – Thần số học', 'Thần số học Pythagoras (phương pháp phổ thông)'], 'B', '')] });

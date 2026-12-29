@@ -26,13 +26,11 @@
 @font-face{font-family:'Lora';font-weight:600 700;font-display:swap;src:url(font/Lora-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Lora';font-weight:600 700;font-display:swap;src:url(font/Lora-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Noto Serif SC';font-weight:600;font-display:swap;src:url(font/NotoSerifSC-600-8chu.woff2) format('woff2')}
-:root{color-scheme:light dark;
---bg:light-dark(#f7f1e4,#191512);--giay:light-dark(#fffbf2,#231e19);--card:var(--giay);--chim:light-dark(#efe6d3,#2e2821);
---ink:light-dark(#2a211b,#efe6d6);--mute:light-dark(#62564a,#b8ab98);--line:light-dark(#ddd0b8,#40372d);
---son:light-dark(#9c2a1e,#ec8b78);--nut:light-dark(#9c2a1e,#b23c2d);--dong:light-dark(#87611a,#d5ac60);--muc:light-dark(#7a4a12,#dcb46c);
---A:light-dark(#2f6b4a,#7cc79c);--B:light-dark(#87611a,#d5ac60);--C:light-dark(#8c3550,#e895ab);
---moc:light-dark(#2f6b3a,#86c792);--hoa:light-dark(#b0321f,#f08f7b);--tho:light-dark(#85601f,#d3ad68);--kim:light-dark(#5d6470,#bcc3cd);--thuy:light-dark(#255a86,#86b9e2);
+/* màu: Safari dưới 17.5 không hiểu light-dark() nên cần giá trị thường đứng trước */
+:root{color-scheme:light dark;--bg:#f7f1e4;--giay:#fffbf2;--card:var(--giay);--chim:#efe6d3;--ink:#2a211b;--mute:#62564a;--line:#ddd0b8;--son:#9c2a1e;--nut:#9c2a1e;--dong:#87611a;--muc:#7a4a12;--A:#2f6b4a;--B:#87611a;--C:#8c3550;--moc:#2f6b3a;--hoa:#b0321f;--tho:#85601f;--kim:#5d6470;--thuy:#255a86;--cho:#f3d48a;
 --dau:"Lora","Noto Serif",Cambria,Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#191512;--giay:#231e19;--card:var(--giay);--chim:#2e2821;--ink:#efe6d6;--mute:#b8ab98;--line:#40372d;--son:#ec8b78;--nut:#b23c2d;--dong:#d5ac60;--muc:#dcb46c;--A:#7cc79c;--B:#d5ac60;--C:#e895ab;--moc:#86c792;--hoa:#f08f7b;--tho:#d3ad68;--kim:#bcc3cd;--thuy:#86b9e2;--cho:#6a5420;}}
+@supports(color:light-dark(#000,#fff)){:root{--bg:light-dark(#f7f1e4,#191512);--giay:light-dark(#fffbf2,#231e19);--card:var(--giay);--chim:light-dark(#efe6d3,#2e2821);--ink:light-dark(#2a211b,#efe6d6);--mute:light-dark(#62564a,#b8ab98);--line:light-dark(#ddd0b8,#40372d);--son:light-dark(#9c2a1e,#ec8b78);--nut:light-dark(#9c2a1e,#b23c2d);--dong:light-dark(#87611a,#d5ac60);--muc:light-dark(#7a4a12,#dcb46c);--A:light-dark(#2f6b4a,#7cc79c);--B:light-dark(#87611a,#d5ac60);--C:light-dark(#8c3550,#e895ab);--moc:light-dark(#2f6b3a,#86c792);--hoa:light-dark(#b0321f,#f08f7b);--tho:light-dark(#85601f,#d3ad68);--kim:light-dark(#5d6470,#bcc3cd);--thuy:light-dark(#255a86,#86b9e2);--cho:light-dark(#f3d48a,#6a5420);}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.72 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -188,7 +186,7 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .tm-luoi,.tm-6,.tm-doi{display:grid;gap:10px;margin:12px 0}.tm-6{grid-template-columns:1fr 1fr}.tm-the{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:48px;color:var(--ink);text-decoration:none;line-height:1.45}.tm-khoi>.tm-6 .tm-the,.tm-3o .tm-the{background:var(--giay)}.tm-luoi b{color:var(--son)}.tm-luoi span{display:block;font-size:15.5px;color:var(--mute)}
 #tm-ns-kq .tm-luoi{grid-template-columns:1fr 1fr;gap:8px}.tm-6 .tm-the{display:flex;align-items:center;padding:12px 12px}.tm-6 small{display:block;color:var(--mute);font-size:13.5px}
 #trang-chu .tm-khi{font-size:14px;font-weight:600;color:var(--dong);margin:0}.tm-khan{white-space:pre-line;background:var(--bg);border-left:3px solid var(--dong);padding:12px 14px;line-height:1.75;overflow-wrap:anywhere}
-.vk-ds,.vk-ban,.vk-tai{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.vk-ds button,.vk-ban button{padding:8px 10px;text-align:left}.vk-cho{background:light-dark(#f3d48a,#6a5420);color:inherit;padding:0 3px;border-radius:3px}.vk-tin{margin:8px 0}.vk-tin dt{color:var(--mute);font-size:15px;margin-top:8px}.vk-tin dd{margin:2px 0 0}.vk-nguon{white-space:pre-line;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}.vk-tai a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.th-mo{margin:12px 0 4px}.th-mo h4{margin:14px 0 6px}.th-mo p{margin:0 0 8px}
+.vk-ds,.vk-ban,.vk-tai{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.vk-ds button,.vk-ban button{padding:8px 10px;text-align:left}.vk-cho{background:var(--cho);color:inherit;padding:0 3px;border-radius:3px}.vk-tin{margin:8px 0}.vk-tin dt{color:var(--mute);font-size:15px;margin-top:8px}.vk-tin dd{margin:2px 0 0}.vk-nguon{white-space:pre-line;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}.vk-tai a{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}.th-mo{margin:12px 0 4px}.th-mo h4{margin:14px 0 6px}.th-mo p{margin:0 0 8px}
 .tm-12{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}.tm-12 button{display:grid;justify-items:center;padding:10px 4px;border-color:var(--line);background:var(--giay);line-height:1.35}.tm-12 b{font-size:16px}.tm-12 small{font-size:13px;font-weight:400;color:var(--mute)}.tm-12 [aria-pressed=true] small{color:#fff}
 .tm-thang{border-top:1px solid var(--line);margin:0}.tm-thang>summary{min-height:56px;color:var(--ink)}.tm-thang>summary>span:first-child{flex:1;font-weight:400}.tm-thang small{display:block;color:var(--mute);font-size:14px}.tm-ngay{border-top:1px solid var(--line);padding:8px 0}#trang-chu .tm-ngay p{margin:3px 0}#trang-chu .tm-ket{border-top:1px solid var(--line);padding-top:12px;font-weight:600}
 .tm-dieu{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:center;margin:12px 0}.tm-dieu button{padding:8px 14px;flex:none}.tm-dieu h2{margin:0;color:var(--son);font-size:21px}.tm-dieu p{margin:0!important}.tm-3{display:grid;gap:14px}.tm-3>div{border-left:3px solid var(--dong);padding-left:12px}#trang-chu .tm-3 p{margin:2px 0}
@@ -336,15 +334,16 @@ body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <p class="note">Nội dung là tham khảo văn hóa truyền thống, chỉ ra xu hướng để mỗi người tự cân nhắc, không phải lời phán; không thay thế tư vấn y tế, pháp lý, tài chính. Lời sách được diễn đạt lại nhẹ nhàng; lời về bệnh tật, tai họa được lược bỏ.</p>
 </main>
 <footer id="chan-trang"></footer>
-<script src="loi_luan.js"></script><script src="loi.js"></script><script src="v355_them.js"></script>
-<script src="lunar.js"></script>
-<script src="iztro.min.js"></script>
-<script src="astronomy.browser.min.js"></script><script src="amlich.js"></script><script src="doigio.js"></script>
-<script src="que64.js"></script><script src="kd384.js"></script><script src="sua_loi_que_overlay.js"></script><script src="noi_overlay.js"></script><script src="luan_data.js"></script><script src="luan.js"></script><script src="cothu_data.js"></script><script src="cothu.js"></script><script src="luan_nc.js"></script><script src="luan_gd.js"></script><script src="luan_nn.js"></script><script src="tonghop_data.js"></script><script src="ten_db.js"></script><script src="luan_ten.js"></script><script src="tarot78.js"></script><script src="chimuc.js"></script>
-<script src="tutru.js"></script><script src="tuvi.js"></script><script src="dich.js"></script><script src="luchao.js"></script>
-<script src="chonngay.js"></script><script src="nam_2027_data.js"></script><script src="v35_data.js"></script><script src="v351_data.js"></script><script src="tong_hoa_compose.js"></script><script src="v351_ui.js"></script><script src="phong_thuy.js"></script><script src="trang_chu.js"></script><script src="trang_moi.js"></script><script src="hop_tham.js"></script><script src="tayphuong.js"></script><script src="v35_ui.js"></script><script src="luan_sau_v35.js"></script><script>L_.apDuLieu();</script>
+<script src="loi_luan.js?v=356"></script><script src="loi.js?v=356"></script><script src="v355_them.js?v=356"></script>
+<script src="lunar.js?v=356"></script>
+<script src="iztro.min.js?v=356"></script>
+<script src="astronomy.browser.min.js?v=356"></script><script src="amlich.js?v=356"></script><script src="doigio.js?v=356"></script>
+<script src="que64.js?v=356"></script><script src="kd384.js?v=356"></script><script src="sua_loi_que_overlay.js?v=356"></script><script src="noi_overlay.js?v=356"></script><script src="luan_data.js?v=356"></script><script src="luan.js?v=356"></script><script src="cothu_data.js?v=356"></script><script src="cothu.js?v=356"></script><script src="luan_nc.js?v=356"></script><script src="luan_gd.js?v=356"></script><script src="luan_nn.js?v=356"></script><script src="tonghop_data.js?v=356"></script><script src="ten_db.js?v=356"></script><script src="luan_ten.js?v=356"></script><script src="tarot78.js?v=356"></script><script src="chimuc.js?v=356"></script>
+<script src="tutru.js?v=356"></script><script src="tuvi.js?v=356"></script><script src="dich.js?v=356"></script><script src="luchao.js?v=356"></script>
+<script src="chonngay.js?v=356"></script><script src="nam_2027_data.js?v=356"></script><script src="v35_data.js?v=356"></script><script src="v351_data.js?v=356"></script><script src="tong_hoa_compose.js?v=356"></script><script src="v351_ui.js?v=356"></script><script src="phong_thuy.js?v=356"></script><script src="trang_chu.js?v=356"></script><script src="trang_moi.js?v=356"></script><script src="hop_tham.js?v=356"></script><script src="tayphuong.js?v=356"></script><script src="v35_ui.js?v=356"></script><script src="luan_sau_v35.js?v=356"></script><script>L_.apDuLieu();</script>
 <script>
-{
+// v3.5.6: bọc bằng hàm, không dùng khối { }; Safari 16 báo "Can't find variable" với hàm khai báo trong khối
+(() => {
 const $ = (i) => document.getElementById(i);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const S = (s) => esc(Luan.mem(s));
@@ -407,7 +406,7 @@ document.querySelectorAll('input[type="date"]').forEach((el) => {
   [sd, sm, sy].forEach((c) => c.addEventListener('change', () => el.dispatchEvent(new Event('change'))));
 });
 let segHienTai = 'a';
-// v3.5.3 (run54): 6 tab chính; trang có nhiều phần thì hiện hàng tab con. Mã trang (địa chỉ #...) giữ như cũ.
+// v3.5.6: 6 tab chính; trang có nhiều phần thì hiện hàng tab con. Mã trang (địa chỉ #...) giữ như cũ.
 const NHOM = [['Trang chủ', [['trang-chu', 'Trang chủ']]], ['Lịch vạn niên', [['lich-van-nien', 'Lịch vạn niên'], ['chon-ngay', 'Chọn ngày']]], ['Vận niên 2027', [['van-nien-2027', 'Vận niên 2027']]],
   ['Tổng hòa lá số', [['tong-quan', 'Tổng hòa'], ['tu-vi', 'Tử Vi'], ['tu-tru', 'Tứ Trụ'], ['gieo-que', 'Kinh Dịch'], ['phuong-tay', 'Phương Tây']]], ['Luận sâu', [['luan-nc', 'Luận sâu']]],
   ['Kiến thức', [['phong-thuy', 'Lời khuyên phong thủy'], ['nguon-goc', 'Nguồn gốc và ý nghĩa'], ['thu-vien', 'Thư viện']]]];
@@ -1183,7 +1182,7 @@ $('bn').onclick = () => { safe(veNgay, 'o-ngay'); $('o-ngay').scrollIntoView({ b
 $('tk').addEventListener('input', veThuVien);
 for (const id of ['vv', 'cn-ns', 'tn', 'sn']) $(id).addEventListener('change', () => safe(veNgay, 'o-ngay'));
 lap(); veThuVien();
-}
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

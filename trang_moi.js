@@ -142,7 +142,7 @@
   // ---- Gọi từ bộ chuyển tab của trang
   function mo(tab, duoi) { if (tab === 'trang-chu' && el && bayGio().n !== nay) ve(el, O);
     if (tab === 'lich-van-nien') { const goc = $('lich-van-nien'); if (!el2) veLich(goc); const m = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(duoi || ''); if (m && +m[1] >= NAM_DAU && +m[1] <= NAM_CUOI && +m[2] >= 1 && +m[2] <= 12) { const n = so(+m[1], +m[2], +(m[3] || 1)); if (tach(n).m === +m[2]) denNgay(n); } } }
-  function veDau(d, chan) { d.innerHTML = `<p class="tm-kh"><b>${L('dau.khau-hieu')}</b></p><p class="tm-nghia">${L('dau.khau-hieu-nghia')}</p><p class="tm-gt">${L('dau.gioi-thieu')}</p>`; chan.textContent = g.L_('tc41.chan-trang') + ' · v3.5.5';
+  function veDau(d, chan) { d.innerHTML = `<p class="tm-kh"><b>${L('dau.khau-hieu')}</b></p><p class="tm-nghia">${L('dau.khau-hieu-nghia')}</p><p class="tm-gt">${L('dau.gioi-thieu')}</p>`; chan.textContent = g.L_('tc41.chan-trang') + ' · v3.5.6';
     // chân trang cố định nằm ngay trên thanh tab dưới, kể cả khi chữ tab xuống dòng hoặc máy phóng to chữ
     const nav = document.querySelector('nav'), do_ = () => { document.documentElement.style.setProperty('--cao-nav', nav.offsetHeight + 'px'); }; new ResizeObserver(do_).observe(nav); do_(); }
   return { quanHe, ve, mo, veDau, ngay, nhanNgay, tietKhi, nhomThang, nhomNgay, tuan, khoangThang, thangMacDinh, bayGio, so, tach, cauThien, DICH };

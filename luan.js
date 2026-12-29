@@ -53,7 +53,7 @@ if (typeof L_ === 'undefined' && typeof require === 'function') require('./loi.j
     return out;
   }
 
-  const NHAY = /(?<![\p{L}\p{M}])(?:hình khắc|con nuôi|chết|yểu|tù|bệnh|tật|tai nạn|tai họa|tai ương|mù|thương tàn|giảm thọ|non|đoản thọ|bỏ mạng|thú dữ|hỏa tai|đâm chém|tự tử|ác tử|dâm|góa|cô quả|khắc chồng|khắc vợ)(?![\p{L}\p{M}])/iu; // 25/12: chỉ khớp nguyên từ (tránh "Mùi" khớp "mù", "tùy" khớp "tù")
+  const NHAY = /(?:^|[^\p{L}\p{M}])(?:hình khắc|con nuôi|chết|yểu|tù|bệnh|tật|tai nạn|tai họa|tai ương|mù|thương tàn|giảm thọ|non|đoản thọ|bỏ mạng|thú dữ|hỏa tai|đâm chém|tự tử|ác tử|dâm|góa|cô quả|khắc chồng|khắc vợ)(?![\p{L}\p{M}])/iu; // 25/12: chỉ khớp nguyên từ (tránh "Mùi" khớp "mù", "tùy" khớp "tù")
   // Lời hiển thị (it.loi) có thể thay bằng loi_luan.js; điều kiện chọn câu xét trên lời sách ban đầu (it.goc). Bộ lọc nhạy cảm xét cả hai.
   const goc = (it) => it.goc ?? it.loi, nhay = (it) => it.nhayCam || NHAY.test(goc(it)) || NHAY.test(it.loi);
   function tuVi(r, gioiTinh) {
@@ -178,16 +178,16 @@ if (typeof L_ === 'undefined' && typeof require === 'function') require('./loi.j
   // ===== VĂN PHONG: nói giảm nói tránh (áp dụng khi hiển thị; nguyên văn sách vẫn giữ để đối chiếu) =====
   const MEM = [[/hung dữ|hung hăng|hung bạo/gi, 'nóng nảy'], [/bại cách/gi, 'cách chưa trọn'], [/phá sản/gi, 'dễ hao tài'], [/phá tán|hao tán/gi, 'dễ hao hụt'], [/nghèo khổ|nghèo khó|nghèo hèn|bần hàn|bần tiện/gi, 'tài chính cần vun đắp'], [/nghèo/gi, 'eo hẹp'],
     [/khổ cực|cực khổ|khốn khổ|khốn khó/gi, 'nhiều thử thách'], [/vất vả/gi, 'cần bền bỉ'], [/lận đận/gi, 'cần kiên trì'], [/trắc trở/gi, 'có thử thách'], [/thất bại/gi, 'chưa thành'], [/hạ tiện|đê tiện|hèn kém/gi, 'khiêm tốn'],
-    [/cô độc/gi, 'thích độc lập'], [/ly dị|ly hôn|bỏ nhau/gi, 'cần vun đắp tình cảm'], [/gian xảo|gian trá|gian tham|xảo trá/gi, 'tính toán quá mức'], [/xấu xa/gi, 'chưa đẹp'], [/rất xấu/gi, 'chưa thuận'], [/(?<!\p{L})xấu(?! hổ)(?!\p{L})/giu, 'chưa thuận'],
-    [/(?<!\p{L})hung(?!\p{L})/giu, 'chưa thuận'], [/bất lợi/gi, 'chưa thuận lợi'], [/cảnh báo/gi, 'gợi ý thận trọng'], [/tai tiếng/gi, 'dễ bị hiểu lầm'], [/kiện tụng|kiện cáo/gi, 'tranh chấp giấy tờ'], [/mất của|mất tiền/gi, 'hao tài'], [/nguy hiểm/gi, 'cần cẩn trọng'], [/(?<!\p{L})nguy(?!\p{L})/giu, 'cần cẩn trọng'],
-    [/RẤT XẤU|XẤU/g, 'chưa thuận'], [/RẤT TỐT/g, 'rất thuận'], [/TỐT/g, 'thuận'], [/Giai đoạn nghịch/g, 'Giai đoạn nên giữ vững'], [/(?<!\p{L})nghịch(?!\p{L})/gu, 'chưa thuận'], [/(?<!\p{L})kỵ(?!\p{L})/gu, 'chưa hợp']];
+    [/cô độc/gi, 'thích độc lập'], [/ly dị|ly hôn|bỏ nhau/gi, 'cần vun đắp tình cảm'], [/gian xảo|gian trá|gian tham|xảo trá/gi, 'tính toán quá mức'], [/xấu xa/gi, 'chưa đẹp'], [/rất xấu/gi, 'chưa thuận'], [/(^|[^\p{L}])xấu(?! hổ)(?!\p{L})/giu, '$1chưa thuận'],
+    [/(^|[^\p{L}])hung(?!\p{L})/giu, '$1chưa thuận'], [/bất lợi/gi, 'chưa thuận lợi'], [/cảnh báo/gi, 'gợi ý thận trọng'], [/tai tiếng/gi, 'dễ bị hiểu lầm'], [/kiện tụng|kiện cáo/gi, 'tranh chấp giấy tờ'], [/mất của|mất tiền/gi, 'hao tài'], [/nguy hiểm/gi, 'cần cẩn trọng'], [/(^|[^\p{L}])nguy(?!\p{L})/giu, '$1cần cẩn trọng'],
+    [/RẤT XẤU|XẤU/g, 'chưa thuận'], [/RẤT TỐT/g, 'rất thuận'], [/TỐT/g, 'thuận'], [/Giai đoạn nghịch/g, 'Giai đoạn nên giữ vững'], [/(^|[^\p{L}])nghịch(?!\p{L})/gu, '$1chưa thuận'], [/(^|[^\p{L}])kỵ(?!\p{L})/gu, '$1chưa hợp']];
   // Phiên 43: lời quẻ, Đại Tượng, lời hào bản dịch Ngô Tất Tố của cả 64 quẻ hiện đúng nguyên văn, không làm dịu.
   // Riêng hào 4 quẻ 54: dữ liệu dính cả lời giảng của Trình Di và Chu Hy, chỉ hiện phần dịch.
   const memNTT = (soQue, t) => { const s = t || '', i = soQue === 54 && s.startsWith('Hào Chín Tư: Em gái về nhà chồng lỗi hẹn, chậm về có thời.') ? s.indexOf('Truyện của Trình Di.') : -1; return i < 0 ? s : s.slice(0, i).trimEnd(); };
   function mem(t) { let x = t || ''; MEM.forEach(([re, v]) => { x = x.replace(re, v); }); return x; }
 
   // ===== KINH DỊCH: ý chính của hào/quẻ theo chữ chiêm (AI, văn phong mềm) =====
-  const CHIEM = [[/元吉|大吉/, L_('luan.chiem')], [/(?<![不无])吉/, L_('luan.chiem~2')], [/无咎/, L_('luan.chiem~3')], [/悔亡/, L_('luan.chiem~4')],
+  const CHIEM = [[/元吉|大吉/, L_('luan.chiem')], [/(?:^|[^不无])吉/, L_('luan.chiem~2')], [/无咎/, L_('luan.chiem~3')], [/悔亡/, L_('luan.chiem~4')],
     [/利涉大川/, L_('luan.chiem~5')], [/利见大人/, L_('luan.chiem~6')], [/贞/, L_('luan.chiem~7')], [/吝/, L_('luan.chiem~8')],
     [/厉/, L_('luan.chiem~9')], [/凶/, L_('luan.chiem~10')], [/勿用|不可/, L_('luan.chiem~11')]];
   const V5 = (typeof self !== 'undefined' ? self : globalThis).EMI_V355; // v3.5.5: truyền số quẻ thì 15 quẻ không có chữ đoán lấy lời ở v355_them.js

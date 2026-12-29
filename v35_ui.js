@@ -62,7 +62,7 @@
     return String(mau || '').replace(/\{(\w+)\}/g, (_, k) => (map[k] == null ? '' : String(map[k])));
   }
   function haiCau(s) {
-    const p = String(s || '').split(/(?<=\.)\s+/);
+    const p = String(s || '').replace(/\.\s+/g, '.\u0000').split('\u0000');
     return p.slice(0, 2).join(' ');
   }
   function demTieng(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
