@@ -30,7 +30,7 @@
     + `<article class="the">${doan('pt.z')}</article>`;
 
   // Ghi chú cho lịch và chọn ngày
-  const hoangDao = () => doan('dc2', 'ref') + nguon('XN-0007:41; XN-0048:271');
+  const hoangDao = () => `<p class="ref">${esc(L('dc2').replace('EMI xếp ngày hoàng đạo theo tháng tiết khí.', 'Vận lành an nhiên xếp ngày hoàng đạo theo tháng tiết khí.'))}</p>` + nguon('XN-0007:41; XN-0048:271');
   const tenGio = () => doan('dc6', 'ref') + nguon('BP-0011:111; XN-0020:22; XN-0048:271');
   const htmlChonNgay = () => `<div class="the" id="cn-ghi-chu"><h3>Ghi chú khi chọn ngày</h3>${['dc2', 'dc3', 'dc5', 'dc6'].map((k) => doan(k)).join('')}<p class="dan-cuoi">Nguồn: ${esc(`Ngày hoàng đạo: ${sach('XN-0007:41; XN-0048:271')}. Trực Thành: ${sach('XN-0010:129; BP-0011:111')}. Khai trương: ${sach('XN-0007:60; XN-0010:184')}. Tên giờ: ${sach('BP-0011:111; XN-0020:22; XN-0048:271')}`)}.</p></div>`;
   // Tháng tạp khí không can nào thấu: câu chính, năm cách xử lý, câu khép

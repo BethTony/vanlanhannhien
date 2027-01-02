@@ -54,5 +54,12 @@
       <p class="ref">Bài đọc thêm dùng để tham khảo. Việc đối chiếu ngũ hành giữa Nhật chủ và chính tinh là quy ước biên soạn, không phải kết luận cố định của sách cổ.</p></div>`;
   }
 
-  g.V351 = { htmlVanKhan, bam, dsDip, doanDau, htmlTongHoa };
+  // v3.5.8: lịch chọn dịp theo ngày âm. Mùng 1 và rằm mọi tháng mở văn khấn rằm/mùng 1; ông Táo chỉ ngày 23 tháng Chạp.
+  function chonDipKhoa(key) {
+    const i = dsDip().findIndex((o) => o.key === key);
+    if (i >= 0) { dip = i; ban = 0; moBai = false; }
+    return htmlVanKhan();
+  }
+
+  g.V351 = { htmlVanKhan, bam, dsDip, doanDau, htmlTongHoa, chonDipKhoa };
 })(typeof self !== 'undefined' ? self : globalThis);
